@@ -43,7 +43,8 @@ final Map<String, int> notaAValores = {
     if (tokens.isEmpty) return false;
 
     int acordesDetectados = 0;
-    final patronAcorde = RegExp(r'^[A-G][#b]?(m|maj|min|dim|aug|sus)?[0-9]*$');
+    //final patronAcorde = RegExp(r'^[A-G][#b]?(m|maj|min|dim|aug|sus)?[0-9]*$');
+    final patronAcorde = RegExp(r'^[A-G][#b]?(m|maj|min|dim|aug|sus)?[0-9]*(b5|#5|b9|#9|#11|b13)?(/[A-G][#b]?)?$');
 
     for (var token in tokens) {
       if (patronAcorde.hasMatch(token)) {
