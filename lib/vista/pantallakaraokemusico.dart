@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:karaoke_musico/negocio/almacenamiento.dart';
@@ -37,30 +38,112 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
 
   List<String> _listaAcordesDisponibles = [
     // Familia A
-    'A', 'Am', 'A7', 'Am7', 'Amaj7', 'Asus4', 'Asus2', 'Adim', 'Aaug', 'Am6', 'Am9', 'A9', 'A13', 'Adim7', 'Am7b5',
-    'A#', 'A#m', 'A#7', 'A#maj7', 'A#sus4', 'A#dim', 'A#m7',
-    'Ab', 'Abm', 'Ab7', 'Abmaj7', 'Absus4', 'Abdim',
+    'A', 'Am', 'A7', 'Am7', 'Amaj7', 'Asus4', 'Asus2', 'Adim', 'Adim7',
+    'Aaug', 'Am7b5', 'A6', 'Am6', 'A9', 'Am9', 'Amaj9', 'Aadd9', 'A5',
+    'A7sus4', 'A13',
+
+    // Familia A#
+    'A#', 'A#m', 'A#7', 'A#m7', 'A#maj7', 'A#sus4', 'A#sus2', 'A#dim',
+    'A#dim7', 'A#aug', 'A#m7b5', 'A#6', 'A#m6', 'A#9', 'A#m9', 'A#maj9',
+    'A#add9', 'A#5', 'A#7sus4', 'A#13',
+
+    // Familia Ab
+    'Ab', 'Abm', 'Ab7', 'Abm7', 'Abmaj7', 'Absus4', 'Absus2', 'Abdim',
+    'Abdim7', 'Abaug', 'Abm7b5', 'Ab6', 'Abm6', 'Ab9', 'Abm9', 'Abmaj9',
+    'Abadd9', 'Ab5', 'Ab7sus4', 'Ab13',
+
     // Familia B
-    'B', 'Bm', 'B7', 'Bm7', 'Bmaj7', 'Bsus4', 'Bsus2', 'Bdim', 'Baug', 'Bm7b5',
-    'Bb', 'Bbm', 'Bb7', 'Bbmaj7', 'Bbsus4', 'Bbdim',
+    'B', 'Bm', 'B7', 'Bm7', 'Bmaj7', 'Bsus4', 'Bsus2', 'Bdim', 'Bdim7',
+    'Baug', 'Bm7b5', 'B6', 'Bm6', 'B9', 'Bm9', 'Bmaj9', 'Badd9', 'B5',
+    'B7sus4', 'B13',
+
+    // Familia Bb
+    'Bb', 'Bbm', 'Bb7', 'Bbm7', 'Bbmaj7', 'Bbsus4', 'Bbsus2', 'Bbdim',
+    'Bbdim7', 'Bbaug', 'Bbm7b5', 'Bb6', 'Bbm6', 'Bb9', 'Bbm9', 'Bbmaj9',
+    'Bbadd9', 'Bb5', 'Bb7sus4', 'Bb13',
+
     // Familia C
-    'C', 'Cm', 'C7', 'Cm7', 'Cmaj7', 'Csus4', 'Csus2', 'Cdim', 'Caug', 'Cm6', 'C9', 'Cm7b5',
-    'C#', 'C#m', 'C#7', 'C#maj7', 'C#sus4', 'C#dim',
+    'C', 'Cm', 'C7', 'Cm7', 'Cmaj7', 'Csus4', 'Csus2', 'Cdim', 'Cdim7',
+    'Caug', 'Cm7b5', 'C6', 'Cm6', 'C9', 'Cm9', 'Cmaj9', 'Cadd9', 'C5',
+    'C7sus4', 'C13',
+
+    // Familia C#
+    'C#', 'C#m', 'C#7', 'C#m7', 'C#maj7', 'C#sus4', 'C#sus2', 'C#dim',
+    'C#dim7', 'C#aug', 'C#m7b5', 'C#6', 'C#m6', 'C#9', 'C#m9', 'C#maj9',
+    'C#add9', 'C#5', 'C#7sus4', 'C#13',
+
+    // Cb (poco común; equivale a B)
     'Cb',
+
     // Familia D
-    'D', 'Dm', 'D7', 'Dm7', 'Dmaj7', 'Dsus4', 'Dsus2', 'Ddim', 'Daug', 'Dm6', 'D9', 'Dm7b5',
-    'D#', 'D#m', 'D#7', 'D#maj7',
-    'Db', 'Dbm', 'Db7', 'Dbmaj7',
+    'D', 'Dm', 'D7', 'Dm7', 'Dmaj7', 'Dsus4', 'Dsus2', 'Ddim', 'Ddim7',
+    'Daug', 'Dm7b5', 'D6', 'Dm6', 'D9', 'Dm9', 'Dmaj9', 'Dadd9', 'D5',
+    'D7sus4', 'D13',
+
+    // Familia D#
+    'D#', 'D#m', 'D#7', 'D#m7', 'D#maj7', 'D#sus4', 'D#sus2', 'D#dim',
+    'D#dim7', 'D#aug', 'D#m7b5', 'D#6', 'D#m6', 'D#9', 'D#m9', 'D#maj9',
+    'D#add9', 'D#5', 'D#7sus4', 'D#13',
+
+    // Familia Db
+    'Db', 'Dbm', 'Db7', 'Dbm7', 'Dbmaj7', 'Dbsus4', 'Dbsus2', 'Dbdim',
+    'Dbdim7', 'Dbaug', 'Dbm7b5', 'Db6', 'Dbm6', 'Db9', 'Dbm9', 'Dbmaj9',
+    'Dbadd9', 'Db5', 'Db7sus4', 'Db13',
+
     // Familia E
-    'E', 'Em', 'E7', 'Em7', 'Emaj7', 'Esus4', 'Esus2', 'Edim', 'Eaug', 'Em6', 'E9', 'Em7b5',
-    'Eb', 'Ebm', 'Eb7', 'Ebmaj7', 'Ebsus4',
+    'E', 'Em', 'E7', 'Em7', 'Emaj7', 'Esus4', 'Esus2', 'Edim', 'Edim7',
+    'Eaug', 'Em7b5', 'E6', 'Em6', 'E9', 'Em9', 'Emaj9', 'Eadd9', 'E5',
+    'E7sus4', 'E13',
+
+    // Familia Eb
+    'Eb', 'Ebm', 'Eb7', 'Ebm7', 'Ebmaj7', 'Ebsus4', 'Ebsus2', 'Ebdim',
+    'Ebdim7', 'Ebaug', 'Ebm7b5', 'Eb6', 'Ebm6', 'Eb9', 'Ebm9', 'Ebmaj9',
+    'Ebadd9', 'Eb5', 'Eb7sus4', 'Eb13',
+
     // Familia F
-    'F', 'Fm', 'F7', 'Fm7', 'Fmaj7', 'Fsus4', 'Fsus2', 'Fdim', 'Faug', 'Fm6', 'F9', 'Fm7b5',
-    'F#', 'F#m', 'F#7', 'F#maj7', 'F#sus4', 'F#dim',
+    'F', 'Fm', 'F7', 'Fm7', 'Fmaj7', 'Fsus4', 'Fsus2', 'Fdim', 'Fdim7',
+    'Faug', 'Fm7b5', 'F6', 'Fm6', 'F9', 'Fm9', 'Fmaj9', 'Fadd9', 'F5',
+    'F7sus4', 'F13',
+
+    // Familia F#
+    'F#', 'F#m', 'F#7', 'F#m7', 'F#maj7', 'F#sus4', 'F#sus2', 'F#dim',
+    'F#dim7', 'F#aug', 'F#m7b5', 'F#6', 'F#m6', 'F#9', 'F#m9', 'F#maj9',
+    'F#add9', 'F#5', 'F#7sus4', 'F#13',
+
     // Familia G
-    'G', 'Gm', 'G7', 'Gm7', 'Gmaj7', 'Gsus4', 'Gsus2', 'Gdim', 'Gaug', 'Gm6', 'G9', 'Gm7b5',
-    'G#', 'G#m', 'G#7', 'G#maj7', 'G#sus4',
-    'Gb', 'Gbm', 'Gb7', 'Gbmaj7'
+    'G', 'Gm', 'G7', 'Gm7', 'Gmaj7', 'Gsus4', 'Gsus2', 'Gdim', 'Gdim7',
+    'Gaug', 'Gm7b5', 'G6', 'Gm6', 'G9', 'Gm9', 'Gmaj9', 'Gadd9', 'G5',
+    'G7sus4', 'G13',
+
+    // Familia G#
+    'G#', 'G#m', 'G#7', 'G#m7', 'G#maj7', 'G#sus4', 'G#sus2', 'G#dim',
+    'G#dim7', 'G#aug', 'G#m7b5', 'G#6', 'G#m6', 'G#9', 'G#m9', 'G#maj9',
+    'G#add9', 'G#5', 'G#7sus4', 'G#13',
+
+    // Familia Gb
+    'Gb', 'Gbm', 'Gb7', 'Gbm7', 'Gbmaj7', 'Gbsus4', 'Gbsus2', 'Gbdim',
+    'Gbdim7', 'Gbaug', 'Gbm7b5', 'Gb6', 'Gbm6', 'Gb9', 'Gbm9', 'Gbmaj9',
+    'Gbadd9', 'Gb5', 'Gb7sus4', 'Gb13',
+
+    // Slash chords (bajos invertidos) más comunes
+    'Gm/A', 'Am/G', 'Am/C', 'Am/F#',
+    'Am/E', 'Am/D', 'Am/B',
+    'C/E', 'C/G', 'C/B', 'C/A',
+    'D/F#', 'D/A', 'D/C', 'D/B',
+    'E/G#', 'E/B', 'E/D', 'E/A',
+    'F/A', 'F/C', 'F/E', 'F/G',
+    'G/B', 'G/D', 'G/F#', 'G/E', 'G/C',
+    'A/C#', 'A/E', 'A/G', 'A/F#',
+    'B/D#', 'B/F#', 'B/A',
+    'Bm/D', 'Bm/F#', 'Bm/A', 'Bm/G',
+    'Cm/Eb', 'Cm/G', 'Cm/Bb', 'Cm/A',
+    'Dm/F', 'Dm/A', 'Dm/C', 'Dm/G',
+    'Em/G', 'Em/B', 'Em/D', 'Em/A', 'Em/C',
+    'Fm/Ab', 'Fm/C', 'Fm/Eb',
+    'Gm/Bb', 'Gm/D', 'Gm/F', 'Gm/C',
+    'G7/B', 'G7/F', 'G7/D', 'D7/F#', 'D7/C',
+    'C7/E', 'C7/Bb', 'A7/C#', 'A7/G',
+    'E7/G#', 'E7/D', 'B7/D#', 'B7/A',
   ];
 
   OverlayEntry? _overlayEntry;
@@ -143,7 +226,11 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
     }
 
     if (_overlayEntry == null) {
-      _overlayEntry = _crearOverlayEntry(sugerencias, inicio, palabraActual.length);
+      _overlayEntry = _crearOverlayEntry(
+        sugerencias,
+        inicio,
+        palabraActual.length,
+      );
       Overlay.of(context).insert(_overlayEntry!);
     } else {
       _overlayEntry!.markNeedsBuild();
@@ -156,7 +243,10 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
   }
 
   OverlayEntry _crearOverlayEntry(
-      List<String> sugerencias, int inicioPalabra, int longitudPalabra) {
+    List<String> sugerencias,
+    int inicioPalabra,
+    int longitudPalabra,
+  ) {
     return OverlayEntry(
       builder: (context) => Positioned(
         width: 165,
@@ -181,10 +271,8 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   shrinkWrap: true,
                   itemCount: sugerencias.length,
-                  separatorBuilder: (_, __) => Divider(
-                    height: 1,
-                    color: Colors.grey.shade100,
-                  ),
+                  separatorBuilder: (_, __) =>
+                      Divider(height: 1, color: Colors.grey.shade100),
                   itemBuilder: (context, index) {
                     final acorde = sugerencias[index];
                     return ListTile(
@@ -211,12 +299,16 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
                           int start = selection.baseOffset - longitudPalabra;
                           int end = selection.baseOffset;
 
-                          String nuevoTexto =
-                              text.replaceRange(start, end, '$acorde ');
+                          String nuevoTexto = text.replaceRange(
+                            start,
+                            end,
+                            '$acorde ',
+                          );
                           _textController.value = TextEditingValue(
                             text: nuevoTexto,
                             selection: TextSelection.collapsed(
-                                offset: start + acorde.length + 1),
+                              offset: start + acorde.length + 1,
+                            ),
                           );
                         }
                         _ocultarIntelliSense();
@@ -248,8 +340,9 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
       showDialog(
         context: context,
         builder: (context) => AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           title: const Row(
             children: [
               Icon(Icons.note_add_outlined, color: Color(0xFF283593)),
@@ -293,10 +386,12 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
           content: const Text(
-              'El cuadro de texto está vacío. Escribe algo primero.'),
+            'El cuadro de texto está vacío. Escribe algo primero.',
+          ),
         ),
       );
       return;
@@ -317,8 +412,9 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           title: const Row(
             children: [
               Icon(Icons.save_outlined, color: Color(0xFF283593)),
@@ -388,8 +484,9 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
           content: Text('Canción cargada: $_currentLoadedFileName'),
         ),
       );
@@ -451,8 +548,9 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+          ),
           content: const Text(
             'No se pudo acceder al micrófono o el reconocimiento de voz no está disponible.',
           ),
@@ -592,8 +690,9 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor:
-            _isKaraokeActive ? const Color(0xFF0F1322) : const Color(0xFF283593),
+        backgroundColor: _isKaraokeActive
+            ? const Color(0xFF0F1322)
+            : const Color(0xFF283593),
         title: Row(
           children: [
             Container(
@@ -704,8 +803,10 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
                   value: 'formatear',
                   child: Row(
                     children: [
-                      Icon(Icons.auto_fix_high_outlined,
-                          color: Color(0xFF0288D1)),
+                      Icon(
+                        Icons.auto_fix_high_outlined,
+                        color: Color(0xFF0288D1),
+                      ),
                       SizedBox(width: 10),
                       Text('Formatear tablatura'),
                     ],
@@ -716,8 +817,10 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
                   value: 'abrir',
                   child: Row(
                     children: [
-                      Icon(Icons.library_music_outlined,
-                          color: Color(0xFF283593)),
+                      Icon(
+                        Icons.library_music_outlined,
+                        color: Color(0xFF283593),
+                      ),
                       SizedBox(width: 10),
                       Text('Canciones guardadas'),
                     ],
@@ -727,8 +830,10 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
                   value: 'abrir_externo',
                   child: Row(
                     children: [
-                      Icon(Icons.folder_open_outlined,
-                          color: Color(0xFF283593)),
+                      Icon(
+                        Icons.folder_open_outlined,
+                        color: Color(0xFF283593),
+                      ),
                       SizedBox(width: 10),
                       Text('Abrir archivo .tlp...'),
                     ],
@@ -749,8 +854,9 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
           ],
         ],
       ),
-      backgroundColor:
-          _isKaraokeActive ? const Color(0xFF0F1322) : const Color(0xFFF3F5FA),
+      backgroundColor: _isKaraokeActive
+          ? const Color(0xFF0F1322)
+          : const Color(0xFFF3F5FA),
       body: Padding(
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 16),
         child: Column(
@@ -784,8 +890,7 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
                             color: const Color(0xFF1E2433),
                           ),
                           decoration: InputDecoration(
-                            hintText:
-                                'Escribe o pega aquí la letra y los acordes de tu canción...\n\nEjemplo:\nC              G\nTu letra aquí abajo...',
+                            hintText: 'Escribe o pega aquí la letra y los acordes de tu canción...\n\nEjemplo:\nC              G\nTu letra aquí abajo...',
                             hintStyle: TextStyle(
                               color: Colors.grey.shade400,
                               fontFamily: 'monospace',
@@ -808,10 +913,7 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
                         gradient: const LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: [
-                            Color(0xFF151A30),
-                            Color(0xFF101426),
-                          ],
+                          colors: [Color(0xFF151A30), Color(0xFF101426)],
                         ),
                         border: Border.all(
                           color: const Color(0xFF283154),
@@ -850,8 +952,9 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
                               int lineIndex = index - 1;
                               bool isCurrent = lineIndex == _currentLineIndex;
                               String currentLineText = _songLines[lineIndex];
-                              bool esAcordeLine =
-                                  esLineaDeAcordes(currentLineText);
+                              bool esAcordeLine = esLineaDeAcordes(
+                                currentLineText,
+                              );
 
                               Widget lineContent = esAcordeLine
                                   ? SingleChildScrollView(
@@ -862,57 +965,65 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
                                         children: RegExp(r'(\s+|\S+)')
                                             .allMatches(currentLineText)
                                             .map((match) {
-                                          final token = match.group(0)!;
-                                          if (token.trim().isNotEmpty &&
-                                              esLineaDeAcordes(token)) {
-                                            return InkWell(
-                                              borderRadius:
-                                                  BorderRadius.circular(6),
-                                              onTap: () => mostrarImagenAcorde(
-                                                context,
-                                                token,
-                                              ),
-                                              child: Container(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                  horizontal: 5,
-                                                  vertical: 2,
-                                                ),
-                                                decoration: BoxDecoration(
-                                                  border: Border.all(
-                                                    color: const Color(
-                                                            0xFF4FC3F7)
-                                                        .withOpacity(0.55),
-                                                    width: 0.8,
-                                                  ),
+                                              final token = match.group(0)!;
+                                              if (token.trim().isNotEmpty &&
+                                                  esLineaDeAcordes(token)) {
+                                                return InkWell(
                                                   borderRadius:
                                                       BorderRadius.circular(6),
-                                                  color: const Color(0xFF0288D1)
-                                                      .withOpacity(0.22),
-                                                ),
-                                                child: Text(
+                                                  onTap: () =>
+                                                      mostrarImagenAcorde(
+                                                        context,
+                                                        token,
+                                                      ),
+                                                  child: Container(
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 5,
+                                                          vertical: 2,
+                                                        ),
+                                                    decoration: BoxDecoration(
+                                                      border: Border.all(
+                                                        color: const Color(
+                                                          0xFF4FC3F7,
+                                                        ).withOpacity(0.55),
+                                                        width: 0.8,
+                                                      ),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            6,
+                                                          ),
+                                                      color: const Color(
+                                                        0xFF0288D1,
+                                                      ).withOpacity(0.22),
+                                                    ),
+                                                    child: Text(
+                                                      token,
+                                                      style: TextStyle(
+                                                        fontSize:
+                                                            _fixedFontSize,
+                                                        fontFamily: 'monospace',
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: const Color(
+                                                          0xFF4FC3F7,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                );
+                                              } else {
+                                                return Text(
                                                   token,
                                                   style: TextStyle(
                                                     fontSize: _fixedFontSize,
                                                     fontFamily: 'monospace',
-                                                    fontWeight: FontWeight.bold,
-                                                    color:
-                                                        const Color(0xFF4FC3F7),
+                                                    color: Colors.white38,
                                                   ),
-                                                ),
-                                              ),
-                                            );
-                                          } else {
-                                            return Text(
-                                              token,
-                                              style: TextStyle(
-                                                fontSize: _fixedFontSize,
-                                                fontFamily: 'monospace',
-                                                color: Colors.white38,
-                                              ),
-                                            );
-                                          }
-                                        }).toList(),
+                                                );
+                                              }
+                                            })
+                                            .toList(),
                                       ),
                                     )
                                   : SizedBox(
@@ -943,7 +1054,9 @@ class _PantallaKaraokeMusicoState extends State<PantallaKaraokeMusico> {
                                 key: _lineKeys[lineIndex],
                                 width: double.infinity,
                                 margin: const EdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 2.5),
+                                  horizontal: 8,
+                                  vertical: 2.5,
+                                ),
                                 decoration: BoxDecoration(
                                   gradient: isCurrent
                                       ? const LinearGradient(
